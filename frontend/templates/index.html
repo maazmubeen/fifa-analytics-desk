@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match Analytics Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="floodlight-grid"></div>
+
+<header class="scoreboard">
+  <div class="scoreboard__left">
+    <span class="scoreboard__crest">&#9917;</span>
+    <div>
+      <h1 class="scoreboard__title">MATCH ANALYTICS DESK</h1>
+      <p class="scoreboard__subtitle">FIFA ranking classifier &mdash; live training console</p>
+    </div>
+  </div>
+  <div class="scoreboard__status" id="status-pill">
+    <span class="dot" id="status-dot"></span>
+    <span id="status-text">NO MODEL LOADED</span>
+  </div>
+</header>
+
+<main class="desk">
+
+  <!-- STEP 01 -->
+  <section class="panel panel--upload" id="panel-upload">
+    <div class="panel__eyebrow">STEP 01</div>
+    <h2 class="panel__title">Upload the dataset</h2>
+    <p class="panel__hint">Drop in <code>fifa_ranking.csv</code> or any match-level export. The desk figures out whether it's ranking data, match scores, or goals, and builds the right target automatically.</p>
+
+    <label class="dropzone" id="dropzone" for="file-input">
+      <input type="file" id="file-input" accept=".csv" hidden>
+      <span class="dropzone__icon">&#8593;</span>
+      <span class="dropzone__text" id="dropzone-text">Choose CSV or drag it here</span>
+    </label>
+
+    <button class="btn btn--primary" id="train-btn" disabled>Train model</button>
+    <p class="panel__error" id="train-error"></p>
+  </section>
+
+  <!-- STEP 02 -->
+  <section class="panel panel--results" id="panel-results" hidden>
+    <div class="panel__eyebrow">STEP 02</div>
+    <h2 class="panel__title">Results</h2>
+
+    <div class="results-top">
+      <div class="jumbotron">
+        <div class="jumbotron__label" id="target-mode-label">TARGET</div>
+        <div class="jumbotron__digits" id="accuracy-digits">--.-%</div>
+        <div class="jumbotron__sub" id="best-model-label">best model &mdash;</div>
+      </div>
+
+      <table class="model-table" id="model-table">
+        <thead><tr><th>Model</th><th>Accuracy</th></tr></thead>
+        <tbody id="model-table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="results-grid">
+      <div class="card">
+        <h3 class="card__title">Confusion matrix &mdash; best model</h3>
+        <div id="confusion-matrix" class="confusion-matrix"></div>
+      </div>
+      <div class="card">
+        <h3 class="card__title">Feature importance</h3>
+        <div id="feature-importance" class="feature-importance"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 03 -->
+  <section class="panel panel--predict" id="panel-predict" hidden>
+    <div class="panel__eyebrow">STEP 03</div>
+    <h2 class="panel__title">Try a live prediction</h2>
+    <p class="panel__hint">Fill in the feature values below (defaults are pre-set to the dataset's median/most common values) and run the model.</p>
+
+    <div class="predict-layout">
+      <form id="predict-form" class="predict-form"></form>
+      <div class="predict-result" id="predict-result">
+        <div class="predict-result__placeholder">Run a prediction to see the outcome here.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
